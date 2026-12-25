@@ -1,0 +1,14 @@
+digraph E { rankdir=TB; nodesep=.9; ranksep=.8; dpi=220;
+node [shape=box, fontname="DejaVu Sans", fontsize=11, margin=".15,.1"];
+edge [dir=none, fontname="DejaVu Sans", fontsize=9];
+Author [label="AUTHOR\n----------\nid, name, bio,\ncountry, birthYear"];
+Book [label="BOOK\n----------\nid, isbn, title, categories,\nprice, stock, language"];
+Customer [label="CUSTOMER\n----------\nid, name, email,\nphone, addresses, cart"];
+Order [label="ORDER\n----------\nid, createdAt, status,\ntotal, address"];
+Review [label="REVIEW\n----------\nid, rating, text,\ncreatedAt"];
+Author -> Book [label="writes  M:N\n1-5 authors per book (avg 1.2)\n~3 books per author (max ~200)"];
+Book -> Order [label="contains (qty, price)  M:N\n1-20 books per order (avg 1.8)\n0 to 10,000s of orders per book"];
+Customer -> Order [label="places  1:N\n0-500, avg ~4 per year"];
+Book -> Review [label="receives  1:N\n0-5,000, avg ~2"];
+Customer -> Review [label="writes  1:N\n0-300, avg ~1.4"];
+}
